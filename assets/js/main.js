@@ -37,6 +37,10 @@ $(function () {
 
     $(window).on('load', function (event) {
         $('.preloader').delay(1000).fadeOut(100);
+        var musicAudio = $('#page-music');
+        if (musicAudio.length) {
+            musicAudio[0].play().catch(function () {});
+        }
     });
 
 
@@ -75,6 +79,7 @@ $(function () {
         var scrollTop = $(this).scrollTop();
         var homeHeight = $('#home').outerHeight();
         var aboutTop = $('#about').offset().top;
+        var windowHeight = $(window).height();
 
         if (scrollTop < homeHeight) {
             var heroContentY = scrollTop * 0.08;
